@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monetix – BPO & KPO Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand:       #E8623A;
+    --brand-light: #FDF1EC;
+    --brand-dark:  #C44E28;
+    --ink:         #1A1A1A;
+    --ink-mid:     #4A4A4A;
+    --ink-soft:    #7A7A7A;
+    --surface:     #FFFFFF;
+    --surface-2:   #F8F6F3;
+    --surface-3:   #F0EDE8;
+    --border:      #E5E1DA;
+    --radius-sm:   6px;
+    --radius-md:   12px;
+    --radius-lg:   20px;
+    --font-head:   'Sora', sans-serif;
+    --font-body:   'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--surface);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 430px;
+    margin: 0 auto;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    min-height: 100vh;
+  }
+
+  /* ─── UTILITY ─── */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--brand);
+    background: var(--brand-light);
+    border-radius: 4px;
+    padding: 3px 9px;
+    margin-bottom: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 22px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .btn:hover { opacity: .88; }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-outline { background: transparent; color: var(--brand); border: 1.5px solid var(--brand); }
+  .btn-white  { background: #fff; color: var(--brand); }
+
+  section { padding: 48px 24px; }
+  .section-label { text-align: center; margin-bottom: 28px; }
+  .section-label .tag { display: block; width: fit-content; margin: 0 auto 10px; }
+  h1 { font-family: var(--font-head); font-size: 28px; font-weight: 700; line-height: 1.25; }
+  h2 { font-family: var(--font-head); font-size: 22px; font-weight: 700; line-height: 1.3; }
+  h3 { font-family: var(--font-head); font-size: 17px; font-weight: 600; line-height: 1.35; }
+  p  { color: var(--ink-mid); line-height: 1.7; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px;
+  }
+  .nav-logo { font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .nav-logo span { color: var(--brand); }
+  .nav-hamburger {
+    width: 36px; height: 36px;
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  }
+  .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; }
+
+  /* Mobile nav drawer */
+  .nav-drawer {
+    display: none;
+    position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+    width: min(430px, 100vw);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    z-index: 99;
+    padding: 16px 0;
+  }
+  .nav-drawer.open { display: block; }
+  .nav-drawer a {
+    display: block; padding: 11px 24px;
+    font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none;
+  }
+  .nav-drawer a:hover { background: var(--surface-2); }
+  .nav-drawer .nav-group-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--ink-soft); padding: 14px 24px 4px; pointer-events: none;
+  }
+  .nav-drawer .nav-sub { padding-left: 38px; font-size: 14px; color: var(--ink-mid); }
+  .nav-drawer .nav-divider { height: 1px; background: var(--border); margin: 8px 24px; }
+  .nav-cta-row { padding: 12px 24px 4px; }
+
+  /* ─── PAGE SECTIONS (shown/hidden by JS) ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── HOME: HERO ─── */
+  .hero {
+    padding: 52px 24px 40px;
+    background: linear-gradient(160deg, #FDF1EC 0%, #F8F6F3 55%, #fff 100%);
+  }
+  .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin-bottom: 14px; }
+  .hero h1 { margin-bottom: 16px; }
+  .hero h1 em { font-style: normal; color: var(--brand); }
+  .hero p { font-size: 15px; margin-bottom: 28px; }
+  .hero-btns { display: flex; flex-direction: column; gap: 10px; }
+  .hero-btns .btn { justify-content: center; }
+  .hero-stat-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 36px;
+  }
+  .hero-stat {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .hero-stat .num { font-family: var(--font-head); font-size: 24px; font-weight: 700; color: var(--ink); }
+  .hero-stat .lbl { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+
+  /* ─── HOME: SERVICES OVERVIEW ─── */
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .service-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: box-shadow .18s, transform .18s;
+    text-decoration: none;
+    display: block;
+  }
+  .service-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.07); transform: translateY(-2px); }
+  .service-card .icon {
+    width: 38px; height: 38px;
+    background: var(--brand-light);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .service-card h3 { font-size: 14px; margin-bottom: 5px; }
+  .service-card p { font-size: 12px; line-height: 1.55; color: var(--ink-soft); }
+  .service-card .arrow { font-size: 13px; color: var(--brand); margin-top: 8px; display: block; }
+
+  /* ─── HOME: WHY MONETIX ─── */
+  .why-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  .why-item { display: flex; gap: 14px; align-items: flex-start; }
+  .why-icon {
+    flex-shrink: 0; width: 40px; height: 40px;
+    background: var(--brand-light); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .why-item h3 { font-size: 15px; margin-bottom: 3px; }
+  .why-item p { font-size: 13px; }
+
+  /* ─── HOME: CTA BANNER ─── */
+  .cta-banner {
+    background: var(--brand);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    margin: 0 16px 48px;
+  }
+  .cta-banner h2 { color: #fff; font-size: 20px; margin-bottom: 10px; }
+  .cta-banner p { color: rgba(255,255,255,.85); font-size: 14px; margin-bottom: 22px; }
+
+  /* ─── ABOUT ─── */
+  .about-hero { background: var(--brand-light); padding: 40px 24px 32px; }
+  .about-hero h1 { margin-bottom: 14px; }
+  .about-hero p { font-size: 15px; }
+
+  .about-values { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .about-val {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 16px 18px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .about-val .ico { font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+  .about-val h3 { font-size: 15px; margin-bottom: 4px; }
+  .about-val p  { font-size: 13px; }
+
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+  .team-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 18px 14px; text-align: center;
+  }
+  .team-avatar {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: var(--brand-light); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--brand);
+    margin: 0 auto 10px;
+  }
+  .team-card h3 { font-size: 14px; margin-bottom: 3px; }
+  .team-card p  { font-size: 12px; color: var(--ink-soft); }
+
+  /* ─── SERVICES HUB ─── */
+  .services-hero { background: var(--brand-light); padding: 40px 24px 32px; }
+  .services-hero h1 { margin-bottom: 12px; }
+  .services-hero p { font-size: 15px; }
+
+  .service-section-title {
+    font-family: var(--font-head); font-size: 14px; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase; color: var(--brand);
+    padding-bottom: 10px; border-bottom: 2px solid var(--brand-light);
+    margin-bottom: 16px;
+  }
+  .services-hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 36px; }
+  .hub-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 18px 14px;
+    cursor: pointer; text-decoration: none; display: block;
+    transition: box-shadow .18s;
+  }
+  .hub-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .hub-card .icon { font-size: 24px; margin-bottom: 10px; display: block; }
+  .hub-card h3 { font-size: 14px; margin-bottom: 5px; }
+  .hub-card p  { font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
+  .hub-card .read-more { font-size: 12px; color: var(--brand); font-weight: 600; margin-top: 8px; display: block; }
+
+  /* ─── INDIVIDUAL SERVICE PAGE ─── */
+  .svc-hero { padding: 40px 24px 28px; background: var(--brand-light); }
+  .svc-hero .back-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13px; color: var(--brand); font-weight: 600;
+    background: none; border: none; cursor: pointer; padding: 0; margin-bottom: 20px;
+    text-decoration: none;
+  }
+  .svc-hero h1 { font-size: 24px; margin-bottom: 10px; }
+  .svc-hero p  { font-size: 15px; }
+
+  .svc-body { padding: 32px 24px; }
+  .svc-body h2 { font-size: 18px; margin-bottom: 12px; }
+  .svc-body h3 { font-size: 15px; margin-bottom: 6px; margin-top: 18px; }
+  .svc-body p  { font-size: 14px; margin-bottom: 14px; }
+
+  .svc-points { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+  .svc-point {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--surface-2); border-radius: var(--radius-md);
+    padding: 14px 16px; border: 1px solid var(--border);
+  }
+  .svc-point .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex-shrink: 0; margin-top: 6px; }
+  .svc-point p { font-size: 13px; margin: 0; }
+
+  .svc-use-cases { background: var(--surface-2); border-radius: var(--radius-md); padding: 20px; margin: 20px 0; }
+  .svc-use-cases h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+  .svc-use-cases ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .svc-use-cases li { font-size: 13px; color: var(--ink-mid); display: flex; gap: 8px; }
+  .svc-use-cases li::before { content: "→"; color: var(--brand); font-weight: 600; flex-shrink: 0; }
+
+  /* ─── CONTACT ─── */
+  .contact-hero { background: var(--brand-light); padding: 40px 24px 28px; }
+  .contact-hero h1 { margin-bottom: 12px; }
+  .contact-hero p  { font-size: 15px; }
+
+  .contact-form { padding: 32px 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-family: var(--font-body); font-size: 14px; color: var(--ink);
+    background: var(--surface); outline: none;
+    transition: border-color .15s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--brand); }
+  .form-group textarea { height: 110px; resize: vertical; }
+  .form-submit { width: 100%; justify-content: center; padding: 13px; font-size: 15px; }
+
+  .contact-info { padding: 0 24px 40px; }
+  .contact-info-grid { display: flex; flex-direction: column; gap: 14px; }
+  .contact-info-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 16px;
+  }
+  .contact-info-item .ico { font-size: 20px; flex-shrink: 0; }
+  .contact-info-item h3 { font-size: 14px; margin-bottom: 2px; }
+  .contact-info-item p  { font-size: 13px; color: var(--ink-soft); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.6);
+    padding: 36px 24px 28px;
+    font-size: 13px;
+  }
+  .footer-logo { font-family: var(--font-head); font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .footer-logo span { color: var(--brand); }
+  .footer-tagline { font-size: 13px; margin-bottom: 24px; }
+  .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-bottom: 28px; }
+  .footer-links a { color: rgba(255,255,255,.65); text-decoration: none; font-size: 13px; }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">Mone<span>tix</span></a>
+  <button class="nav-hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="navDrawer">
+  <a href="#" onclick="showPage('home');closeNav()">Home</a>
+  <a href="#" onclick="showPage('about');closeNav()">About Us</a>
+  <div class="nav-group-label">BPO Services</div>
+  <a class="nav-sub" href="#" onclick="showService('inbound');closeNav()">Inbound Call Support</a>
+  <a class="nav-sub" href="#" onclick="showService('outbound');closeNav()">Outbound Calls</a>
+  <a class="nav-sub" href="#" onclick="showService('chat');closeNav()">Chat Support</a>
+  <a class="nav-sub" href="#" onclick="showService('email');closeNav()">Email Support</a>
+  <a class="nav-sub" href="#" onclick="showService('leadgen');closeNav()">Lead Generation</a>
+  <a class="nav-sub" href="#" onclick="showService('telemarketing');closeNav()">Telemarketing</a>
+  <div class="nav-group-label">KPO Services</div>
+  <a class="nav-sub" href="#" onclick="showService('dataanalysis');closeNav()">Data Analysis</a>
+  <a class="nav-sub" href="#" onclick="showService('bizresearch');closeNav()">Business Research</a>
+  <a class="nav-sub" href="#" onclick="showService('marketresearch');closeNav()">Market Research</a>
+  <a class="nav-sub" href="#" onclick="showService('surveys');closeNav()">Customer Surveys</a>
+  <a class="nav-sub" href="#" onclick="showService('usertesting');closeNav()">User Testing</a>
+  <div class="nav-divider"></div>
+  <a href="#" onclick="showPage('services');closeNav()">All Services</a>
+  <div class="nav-cta-row">
+    <a class="btn btn-primary" style="display:block;text-align:center;" href="#" onclick="showPage('contact');closeNav()">Get in Touch</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ HOME PAGE ═══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">BPO & KPO Solutions</div>
+    <h1>People-first outsourcing that <em>actually delivers</em></h1>
+    <p>Monetix helps growing businesses offload customer support, sales operations, and knowledge work — so your team can focus on what matters most.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#" onclick="showPage('contact')">Talk to Us →</a>
+      <a class="btn btn-outline" href="#" onclick="showPage('services')">Explore Services</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="num">98%</div><div class="lbl">Client satisfaction</div></div>
+      <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Support coverage</div></div>
+      <div class="hero-stat"><div class="num">50+</div><div class="lbl">Projects delivered</div></div>
+      <div class="hero-stat"><div class="num">5+</div><div class="lbl">Years of experience</div></div>
+    </div>
+  </div>
+
+  <!-- Services overview -->
+  <section>
+    <div class="section-label">
+      <span class="tag">What We Do</span>
+      <h2>End-to-end outsourcing, tailored to you</h2>
+      <p style="margin-top:8px; font-size:14px;">From customer calls to business intelligence — we cover the full spectrum.</p>
+    </div>
+    <div class="services-grid">
+      <a class="service-card" href="#" onclick="showService('inbound')">
+        <div class="icon">📞</div>
+        <h3>Inbound Calls</h3>
+        <p>Friendly, trained agents handling every customer call.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a class="service-card" href="#" onclick="showService('outbound')">
+        <div class="icon">📲</div>
+        <h3>Outbound Calls</h3>
+        <p>Proactive outreach for sales, follow-ups, and retention.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a class="service-card" href="#" onclick="showService('chat')">
+        <div class="icon">💬</div>
+        <h3>Chat Support</h3>
+        <p>Real-time help for your customers on any platform.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a class="service-card" href="#" onclick="showService('leadgen')">
+        <div class="icon">🎯</div>
+        <h3>Lead Generation</h3>
+        <p>Qualified leads delivered straight to your sales team.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a class="service-card" href="#" onclick="showService('marketresearch')">
+        <div class="icon">📊</div>
+        <h3>Market Research</h3>
+        <p>Clear, actionable insights on markets and competitors.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a class="service-card" href="#" onclick="showService('dataanalysis')">
+        <div class="icon">🔍</div>
+        <h3>Data Analysis</h3>
+        <p>Turn raw data into decisions your team can act on.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <a class="btn btn-outline" href="#" onclick="showPage('services')">View All 11 Services →</a>
+    </div>
+  </section>
+
+  <!-- Why Monetix -->
+  <section style="background: var(--surface-2); padding-top:40px; padding-bottom:40px;">
+    <div class="section-label">
+      <span class="tag">Why Monetix</span>
+      <h2>Outsourcing that feels like an in-house team</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">🤝</div>
+        <div>
+          <h3>Dedicated account managers</h3>
+          <p style="font-size:13px;">One point of contact who knows your business inside out, not a rotating support queue.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div>
+          <h3>Fast onboarding</h3>
+          <p style="font-size:13px;">We get your team up and running in days, not months. No lengthy setup delays.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📈</div>
+        <div>
+          <h3>Scales with you</h3>
+          <p style="font-size:13px;">Whether you need 2 agents or 20, we scale capacity up or down with your demand.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🛡️</div>
+        <div>
+          <h3>Quality at every step</h3>
+          <p style="font-size:13px;">Regular QA reviews, call monitoring, and reporting so you always know what's happening.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner">
+    <h2>Ready to see what Monetix can do?</h2>
+    <p>Let's have a quick conversation about your needs. No pressure, no jargon.</p>
+    <a class="btn btn-white" href="#" onclick="showPage('contact')">Book a Free Consultation</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">Mone<span>tix</span></div>
+    <div class="footer-tagline">BPO & KPO services built for growing businesses.</div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About Us</a>
+      <a href="#" onclick="showPage('services')">All Services</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+      <a href="#" onclick="showService('inbound')">Inbound Calls</a>
+      <a href="#" onclick="showService('outbound')">Outbound Calls</a>
+      <a href="#" onclick="showService('marketresearch')">Market Research</a>
+      <a href="#" onclick="showService('dataanalysis')">Data Analysis</a>
+    </div>
+    <div class="footer-bottom">© 2025 Monetix. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════ ABOUT PAGE ═══════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <span class="tag">About Us</span>
+    <h1>We're Monetix — and we take outsourcing personally.</h1>
+    <p style="margin-top:14px;">Founded with the belief that outsourcing should feel like an extension of your own team, Monetix delivers BPO and KPO services that are efficient, transparent, and genuinely human.</p>
+  </div>
+
+  <section>
+    <span class="tag">Our Story</span>
+    <h2>Built by people who've been on both sides of the table</h2>
+    <p style="margin-top:12px;">Monetix was started by professionals who spent years both running outsourced teams and being clients of outsourcing services. We saw firsthand how much friction, miscommunication, and unreliability could cost a business — and we built Monetix to fix that.</p>
+    <p style="margin-top:12px;">Today we support businesses across sales, customer experience, and knowledge work — helping them move faster without sacrificing quality or transparency.</p>
+  </section>
+
+  <section style="background: var(--surface-2); padding-top:36px; padding-bottom:36px;">
+    <div class="section-label">
+      <span class="tag">Our Values</span>
+      <h2>How we show up, every day</h2>
+    </div>
+    <div class="about-values">
+      <div class="about-val">
+        <div class="ico">🔍</div>
+        <div>
+          <h3>Transparency first</h3>
+          <p style="font-size:13px;">You'll always know what your team is doing, how it's performing, and where we can improve. No black boxes.</p>
+        </div>
+      </div>
+      <div class="about-val">
+        <div class="ico">🎯</div>
+        <div>
+          <h3>Outcome-driven</h3>
+          <p style="font-size:13px;">We measure success by your results, not just by hours logged. Every engagement has clear goals.</p>
+        </div>
+      </div>
+      <div class="about-val">
+        <div class="ico">🤝</div>
+        <div>
+          <h3>Partnership mentality</h3>
+          <p style="font-size:13px;">Your wins are our wins. We invest in understanding your business so we can grow with you, not just for you.</p>
+        </div>
+      </div>
+      <div class="about-val">
+        <div class="ico">🌱</div>
+        <div>
+          <h3>Continuous improvement</h3>
+          <p style="font-size:13px;">We run regular internal reviews and QA processes to keep getting better. Stagnation isn't in our vocabulary.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">
+      <span class="tag">Leadership</span>
+      <h2>The team behind Monetix</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">RK</div>
+        <h3>Rajan Kapoor</h3>
+        <p>Founder & CEO</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">PS</div>
+        <h3>Priya Sharma</h3>
+        <p>Head of Operations</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AM</div>
+        <h3>Arjun Mehra</h3>
+        <p>Head of BPO Delivery</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">SN</div>
+        <h3>Sneha Nair</h3>
+        <p>Head of KPO & Research</p>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--ink-soft); text-align:center; margin-top:14px;">* Names are placeholders — update with actual team details.</p>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Want to know more?</h2>
+    <p>We'd love to walk you through how we work and how we can help.</p>
+    <a class="btn btn-white" href="#" onclick="showPage('contact')">Get in Touch</a>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Mone<span>tix</span></div>
+    <div class="footer-tagline">BPO & KPO services built for growing businesses.</div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About Us</a>
+      <a href="#" onclick="showPage('services')">All Services</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-bottom">© 2025 Monetix. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════ SERVICES HUB ═══════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="services-hero">
+    <span class="tag">Our Services</span>
+    <h1>Everything you need, under one roof</h1>
+    <p style="margin-top:12px;">From frontline customer support to deep business intelligence — Monetix offers a full suite of BPO and KPO services designed to move your business forward.</p>
+  </div>
+
+  <section>
+    <div class="service-section-title">BPO — Business Process Outsourcing</div>
+    <div class="services-hub-grid">
+      <a class="hub-card" href="#" onclick="showService('inbound')">
+        <span class="icon">📞</span>
+        <h3>Inbound Call Support</h3>
+        <p>Trained agents handling customer queries, complaints, and requests.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('outbound')">
+        <span class="icon">📲</span>
+        <h3>Outbound Calls</h3>
+        <p>Sales calls, follow-ups, renewals, and customer check-ins.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('chat')">
+        <span class="icon">💬</span>
+        <h3>Chat Support</h3>
+        <p>Live chat agents ready for your customers in real time.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('email')">
+        <span class="icon">✉️</span>
+        <h3>Email Support</h3>
+        <p>Professional, on-brand responses to every customer email.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('leadgen')">
+        <span class="icon">🎯</span>
+        <h3>Lead Generation</h3>
+        <p>Researched, qualified leads delivered to your pipeline.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('telemarketing')">
+        <span class="icon">📣</span>
+        <h3>Telemarketing</h3>
+        <p>Structured, compliant outreach that converts conversations.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+    </div>
+
+    <div class="service-section-title">KPO — Knowledge Process Outsourcing</div>
+    <div class="services-hub-grid">
+      <a class="hub-card" href="#" onclick="showService('dataanalysis')">
+        <span class="icon">📊</span>
+        <h3>Data Analysis</h3>
+        <p>Clean, structured analysis that turns data into decisions.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('bizresearch')">
+        <span class="icon">🏢</span>
+        <h3>Business Research</h3>
+        <p>Company profiles, sector reports, and strategic intelligence.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('marketresearch')">
+        <span class="icon">🌐</span>
+        <h3>Market Research</h3>
+        <p>Competitor analysis, trend mapping, and consumer insights.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('surveys')">
+        <span class="icon">📋</span>
+        <h3>Customer Surveys</h3>
+        <p>Survey design, data collection, and insight reporting.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+      <a class="hub-card" href="#" onclick="showService('usertesting')">
+        <span class="icon">🖥️</span>
+        <h3>User Testing</h3>
+        <p>Real users, real feedback — structured and analysed for you.</p>
+        <span class="read-more">Read more →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Not sure which service fits?</h2>
+    <p>Tell us what you're trying to solve and we'll figure it out together.</p>
+    <a class="btn btn-white" href="#" onclick="showPage('contact')">Talk to Us →</a>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Mone<span>tix</span></div>
+    <div class="footer-tagline">BPO & KPO services built for growing businesses.</div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About Us</a>
+      <a href="#" onclick="showPage('services')">All Services</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-bottom">© 2025 Monetix. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════ SERVICE INDIVIDUAL PAGES ═══════════════════════════════ -->
+<div class="page" id="page-service">
+  <div class="svc-hero" id="svcHero">
+    <button class="back-btn" onclick="goBack()">← Back to Services</button>
+    <span class="tag" id="svcTag"></span>
+    <h1 id="svcTitle"></h1>
+    <p id="svcTagline"></p>
+  </div>
+  <div class="svc-body" id="svcBody"></div>
+  <div class="cta-banner">
+    <h2>Interested in this service?</h2>
+    <p>Let's talk about how we can make it work for your business.</p>
+    <a class="btn btn-white" href="#" onclick="showPage('contact')">Get in Touch →</a>
+  </div>
+  <footer>
+    <div class="footer-logo">Mone<span>tix</span></div>
+    <div class="footer-tagline">BPO & KPO services built for growing businesses.</div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About Us</a>
+      <a href="#" onclick="showPage('services')">All Services</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-bottom">© 2025 Monetix. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════ CONTACT PAGE ═══════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <span class="tag">Contact Us</span>
+    <h1>Let's find out how we can help.</h1>
+    <p style="margin-top:12px;">Whether you have a specific requirement in mind or you're just exploring, we're happy to have a no-pressure conversation.</p>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-group">
+      <label>Your name</label>
+      <input type="text" placeholder="e.g. Rohan Verma">
+    </div>
+    <div class="form-group">
+      <label>Company name</label>
+      <input type="text" placeholder="e.g. Acme Inc.">
+    </div>
+    <div class="form-group">
+      <label>Work email</label>
+      <input type="email" placeholder="you@company.com">
+    </div>
+    <div class="form-group">
+      <label>Phone number <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
+      <input type="tel" placeholder="+91 98765 43210">
+    </div>
+    <div class="form-group">
+      <label>Service you're interested in</label>
+      <select>
+        <option value="">Select a service…</option>
+        <optgroup label="BPO Services">
+          <option>Inbound Call Support</option>
+          <option>Outbound Calls</option>
+          <option>Chat Support</option>
+          <option>Email Support</option>
+          <option>Lead Generation</option>
+          <option>Telemarketing</option>
+        </optgroup>
+        <optgroup label="KPO Services">
+          <option>Data Analysis</option>
+          <option>Business Research</option>
+          <option>Market Research</option>
+          <option>Customer Surveys</option>
+          <option>User Testing</option>
+        </optgroup>
+        <option>Not sure yet / Multiple services</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tell us about your requirement</label>
+      <textarea placeholder="Briefly describe what you're looking for — team size, timelines, specific challenges, etc."></textarea>
+    </div>
+    <button class="btn btn-primary form-submit">Send Message →</button>
+  </div>
+
+  <div class="contact-info">
+    <h2 style="margin-bottom:16px;">Other ways to reach us</h2>
+    <div class="contact-info-grid">
+      <div class="contact-info-item">
+        <div class="ico">📧</div>
+        <div>
+          <h3>Email</h3>
+          <p>hello@monetix.in</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ico">📞</div>
+        <div>
+          <h3>Phone</h3>
+          <p>+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ico">📍</div>
+        <div>
+          <h3>Office</h3>
+          <p>New Delhi, India</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ico">🕐</div>
+        <div>
+          <h3>Working hours</h3>
+          <p>Mon–Sat, 9 AM – 7 PM IST</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Mone<span>tix</span></div>
+    <div class="footer-tagline">BPO & KPO services built for growing businesses.</div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About Us</a>
+      <a href="#" onclick="showPage('services')">All Services</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-bottom">© 2025 Monetix. All rights reserved.</div>
+  </footer>
+</div>
+
+<script>
+const services = {
+  inbound: {
+    tag: "BPO Service", emoji: "📞",
+    title: "Inbound Call Support",
+    tagline: "Every call answered, every customer heard. We handle your inbound calls with trained agents who know your product and speak your brand's language.",
+    intro: "When customers call, first impressions matter. Monetix's inbound call support team acts as a seamless extension of your business — answering queries, resolving issues, and delivering the kind of experience that builds loyalty.",
+    points: [
+      "Fully trained agents briefed on your products, policies, and tone of voice",
+      "Multi-channel availability — phone, callback, and integrated ticketing",
+      "Consistent quality monitoring with regular call reviews and scoring",
+      "Escalation protocols designed around your specific business rules",
+      "Detailed daily and weekly reporting on call volumes, resolution rates, and CSAT"
+    ],
+    useCases: [
+      "E-commerce brands managing high volumes of order and delivery queries",
+      "SaaS companies needing product support without building a full in-house team",
+      "Financial services firms handling account and transaction inquiries",
+      "Healthcare providers managing appointment bookings and patient questions"
+    ]
+  },
+  outbound: {
+    tag: "BPO Service", emoji: "📲",
+    title: "Outbound Calls",
+    tagline: "Reach your customers before they need to reach you. Our outbound teams handle follow-ups, renewals, and sales calls — with the right tone, every time.",
+    intro: "Outbound calling done right is about timing, tone, and relevance. Monetix builds outbound teams that are trained to represent your brand professionally, engage meaningfully, and deliver measurable results.",
+    points: [
+      "Sales calls, subscription renewals, payment follow-ups, and re-engagement campaigns",
+      "Scripted and semi-scripted call frameworks tailored to your goal",
+      "Real-time call logging with outcomes tracked against your CRM",
+      "Compliance with TRAI and Do Not Disturb (DND) regulations",
+      "Performance dashboards tracking contact rates, conversion, and feedback"
+    ],
+    useCases: [
+      "Subscription businesses chasing renewals and lapsed customers",
+      "Sales teams needing extra SDR capacity without full-time headcount",
+      "Banks and NBFCs following up on loan applications or EMI payments",
+      "EdTech and insurance companies running product awareness campaigns"
+    ]
+  },
+  chat: {
+    tag: "BPO Service", emoji: "💬",
+    title: "Chat Support",
+    tagline: "Real people, real conversations — available right when your customers need help.",
+    intro: "Live chat has become the default support channel for many customers. Monetix provides trained chat agents who respond quickly, maintain your brand's tone, and resolve queries without making customers repeat themselves.",
+    points: [
+      "Live chat support across your website, app, or third-party platforms",
+      "Fast response times — average first reply under 60 seconds",
+      "Agents trained in your product, FAQ library, and escalation paths",
+      "Concurrent chat handling to maximise efficiency and minimise wait times",
+      "Full chat transcripts and CSAT scores provided in regular reports"
+    ],
+    useCases: [
+      "Retail and e-commerce businesses needing real-time order assistance",
+      "SaaS platforms supporting trial users and onboarding queries",
+      "Travel companies handling booking changes and real-time questions",
+      "Any business wanting to reduce inbound call volumes through live chat"
+    ]
+  },
+  email: {
+    tag: "BPO Service", emoji: "✉️",
+    title: "Email Support",
+    tagline: "Professional, on-brand email responses that make your customers feel taken care of.",
+    intro: "Email support is often where brand impressions are made and trust is built — or lost. Monetix's email support teams are trained to respond clearly, accurately, and in a tone that matches your brand, with fast turnaround times and zero copy-paste responses.",
+    points: [
+      "End-to-end email queue management — triage, response, and resolution",
+      "Template-guided responses with personalisation for each customer",
+      "SLA-based turnaround times agreed upfront (e.g., 4-hour, 24-hour)",
+      "Handling of complaints, refund requests, escalations, and general queries",
+      "Monthly quality reviews with sample audits and accuracy scoring"
+    ],
+    useCases: [
+      "D2C brands receiving high volumes of post-purchase support emails",
+      "B2B companies managing formal client communication at scale",
+      "HR and recruitment firms coordinating candidate communication",
+      "Any team where email backlog is impacting customer experience"
+    ]
+  },
+  leadgen: {
+    tag: "BPO Service", emoji: "🎯",
+    title: "Lead Generation",
+    tagline: "Stop chasing cold lists. We find, qualify, and deliver leads that are genuinely ready to talk.",
+    intro: "Monetix's lead generation service is built around quality, not just quantity. We research target audiences, build lists based on your ideal customer profile, and qualify leads before they ever reach your sales team — so your team spends time selling, not sorting.",
+    points: [
+      "ICP (Ideal Customer Profile) definition and audience mapping",
+      "Multi-source research across LinkedIn, directories, and industry databases",
+      "Manual qualification via calls or emails before leads are passed over",
+      "CRM-ready lead delivery with full contact details and qualification notes",
+      "Weekly pipeline reports and conversion feedback loops"
+    ],
+    useCases: [
+      "B2B companies building outbound sales pipelines from scratch",
+      "Startups needing traction without a large in-house sales team",
+      "Agencies prospecting for new client mandates",
+      "Software companies targeting specific verticals or geographies"
+    ]
+  },
+  telemarketing: {
+    tag: "BPO Service", emoji: "📣",
+    title: "Telemarketing",
+    tagline: "Structured, compliant, and conversation-led telemarketing that opens doors for your business.",
+    intro: "Telemarketing isn't about pushing — it's about starting the right conversation at the right time. Monetix runs telemarketing campaigns that are properly scripted, fully compliant, and focused on generating genuine interest, not just call counts.",
+    points: [
+      "Campaign design with scripting, objection handling, and call guides",
+      "Outbound dialling for product awareness, event registration, and appointment setting",
+      "Full DND compliance and data hygiene before every campaign",
+      "Live call monitoring and weekly performance optimisation",
+      "Detailed reporting: dial rates, interest rates, appointments set, and conversions"
+    ],
+    useCases: [
+      "Insurance and financial products reaching new customer segments",
+      "B2B businesses booking discovery calls or product demos",
+      "Real estate developers generating enquiries from pre-qualified lists",
+      "Healthcare and wellness brands promoting services to targeted audiences"
+    ]
+  },
+  dataanalysis: {
+    tag: "KPO Service", emoji: "📊",
+    title: "Data Analysis",
+    tagline: "Your data holds answers. We find them — clearly, quickly, and in a format your team can actually use.",
+    intro: "Most businesses are sitting on more data than they can process. Monetix's data analysis team takes your raw data — from sales, operations, customer behaviour, or any other source — and turns it into structured insights with clear recommendations your team can act on.",
+    points: [
+      "Data cleaning, structuring, and preparation for analysis",
+      "Descriptive and diagnostic analysis: what happened, and why",
+      "Dashboards and visual reports tailored to your decision-makers",
+      "Trend identification, anomaly flagging, and pattern recognition",
+      "Recommendations with clear 'so what' summaries, not just charts"
+    ],
+    useCases: [
+      "E-commerce brands analysing sales, returns, and customer behaviour",
+      "Operations teams tracking process efficiency and identifying bottlenecks",
+      "Marketing teams measuring campaign ROI across channels",
+      "Finance teams needing faster, cleaner monthly reporting"
+    ]
+  },
+  bizresearch: {
+    tag: "KPO Service", emoji: "🏢",
+    title: "Business Research",
+    tagline: "Reliable, structured research on companies, sectors, and opportunities — so you can make informed decisions faster.",
+    intro: "Business decisions are only as good as the information behind them. Monetix's business research service delivers structured intelligence on companies, industries, and markets — saving your team weeks of desk research and giving you a clear picture of what you're dealing with.",
+    points: [
+      "Company profiling: financials, leadership, products, news, and positioning",
+      "Sector overviews and industry landscape reports",
+      "Competitive landscape mapping with direct and indirect competitor analysis",
+      "Due diligence research for partnerships, investments, or acquisitions",
+      "Custom research briefs tailored to your specific question or use case"
+    ],
+    useCases: [
+      "Consulting firms needing fast background research before client engagements",
+      "Investment firms building company profiles for deal evaluation",
+      "Sales teams researching prospects before outreach",
+      "Enterprises evaluating new markets or verticals to enter"
+    ]
+  },
+  marketresearch: {
+    tag: "KPO Service", emoji: "🌐",
+    title: "Market Research",
+    tagline: "Understand your market — customers, competitors, and trends — before you make your next move.",
+    intro: "Whether you're entering a new market, launching a product, or refining your positioning, you need clear, reliable data on what's out there. Monetix delivers market research that goes beyond surface-level summaries — we give you the context and analysis to make confident decisions.",
+    points: [
+      "Market sizing, segmentation, and growth trend analysis",
+      "Consumer behaviour research: motivations, pain points, and buying patterns",
+      "Competitor benchmarking across pricing, positioning, and product",
+      "Primary research via surveys and interviews where needed",
+      "Structured reports with executive summaries and actionable takeaways"
+    ],
+    useCases: [
+      "Startups validating product-market fit before launch",
+      "Established brands refreshing their competitive positioning",
+      "Investors assessing sector attractiveness and risk",
+      "Companies entering new geographies or customer segments"
+    ]
+  },
+  surveys: {
+    tag: "KPO Service", emoji: "📋",
+    title: "Customer Surveys",
+    tagline: "Know exactly what your customers think — and what to do about it.",
+    intro: "A survey is only valuable if it's designed well and analysed properly. Monetix handles the full customer survey process — from writing the right questions to collecting responses, cleaning the data, and delivering a report that actually tells you something useful.",
+    points: [
+      "Survey design: question framing, flow, and methodology (NPS, CSAT, custom)",
+      "Multi-channel distribution — email, SMS, phone, or in-app",
+      "Response collection and data quality checks",
+      "Analysis with cross-tabulations, trend spotting, and verbatim review",
+      "Plain-language reports with clear recommendations for action"
+    ],
+    useCases: [
+      "Product teams measuring user satisfaction and feature feedback",
+      "Customer success teams tracking NPS and churn risk indicators",
+      "HR teams running employee engagement surveys",
+      "Brands measuring campaign or product launch reception"
+    ]
+  },
+  usertesting: {
+    tag: "KPO Service", emoji: "🖥️",
+    title: "User Testing",
+    tagline: "Find out how real people actually use your product — before small problems become big ones.",
+    intro: "User testing reveals gaps that internal teams almost never catch. Monetix coordinates structured user testing sessions — recruiting the right participants, running the sessions, and delivering a clear analysis of what users struggled with, liked, and expected.",
+    points: [
+      "Participant recruitment based on your target user profile",
+      "Test scenario design aligned to your specific research questions",
+      "Moderated and unmoderated testing sessions with screen recordings",
+      "Usability issue cataloguing with severity ratings",
+      "Structured analysis report with prioritised UX recommendations"
+    ],
+    useCases: [
+      "Product teams validating new features or flows before release",
+      "Design teams checking if prototypes work as intended",
+      "E-commerce businesses identifying drop-off points in checkout flows",
+      "App developers testing onboarding experiences with fresh users"
+    ]
+  }
+};
+
+let previousPage = 'home';
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  previousPage = name;
+}
+
+function showService(key) {
+  const s = services[key];
+  if (!s) return;
+  document.getElementById('svcTag').textContent = s.tag;
+  document.getElementById('svcTitle').textContent = s.emoji + ' ' + s.title;
+  document.getElementById('svcTagline').textContent = s.tagline;
+
+  let body = `<p style="font-size:14px;margin-bottom:20px;">${s.intro}</p>`;
+  body += `<h2>What we do</h2><div class="svc-points">`;
+  s.points.forEach(pt => {
+    body += `<div class="svc-point"><div class="dot"></div><p>${pt}</p></div>`;
+  });
+  body += `</div>`;
+  body += `<div class="svc-use-cases"><h3>Who this is for</h3><ul>`;
+  s.useCases.forEach(u => { body += `<li>${u}</li>`; });
+  body += `</ul></div>`;
+
+  document.getElementById('svcBody').innerHTML = body;
+  showPage('service');
+}
+
+function goBack() {
+  showPage('services');
+}
+
+function toggleNav() {
+  document.getElementById('navDrawer').classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navDrawer').classList.remove('open');
+  return false;
+}
+</script>
+</body>
+</html>
